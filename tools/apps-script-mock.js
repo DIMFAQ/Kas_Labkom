@@ -274,6 +274,7 @@ function loadCodeGs(fixturesDir) {
     'apiAdminTunggu', 'apiVerifikasi', 'apiBatal', 'apiHapusKode', 'ringkasan_', 'anggota_',
     'layout_', 'bulan_', 'qrisBuild_', 'qrisGetTag_', 'qrisCrc16_', 'qrisParse_',
     'qrisCrcIncludesLengthTag_', 'doGet', 'doPost', 'sheetRiwayat_',
+    'apiAdminGetPengaturan', 'apiAdminSimpanPengaturan',
   ].join(',') + '};');
   return fn(...names.map((n) => sandbox[n]));
 }

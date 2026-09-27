@@ -1068,7 +1068,7 @@ button.act:disabled {
 <header class="header-floating-wrap">
   <nav class="modern-header-pill" aria-label="Navigasi Utama">
     <div class="brand-group">
-      <img src="logo.png" onerror="this.src='https://raw.githubusercontent.com/DIMFAQ/Kas_Labkom/main/gas-kas-qris/logo.png'" class="logo-img" alt="Logo LabKom">
+      <img src="/logo.png" onerror="this.src='https://raw.githubusercontent.com/DIMFAQ/Kas_Labkom/main/gas-kas-qris/logo.png'" class="logo-img" alt="Logo LabKom">
       <div class="brand-text">
         <h1>Kas LabKom</h1>
         <p>Teknik Komputer</p>
@@ -1079,7 +1079,7 @@ button.act:disabled {
         <span id="temaIkon">&#9789;</span>
         <span id="temaTeks">Malam</span>
       </button>
-      <a href="?page=admin" class="pill-link-btn pill-cta" title="Halaman Admin Bendahara">
+      <a id="btnHalamanAdmin" href="?page=admin" class="pill-link-btn pill-cta" title="Halaman Admin Bendahara">
         <svg viewBox="0 0 24 24" stroke-width="2">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -1639,6 +1639,11 @@ $('ulang2').addEventListener('click', () => location.reload());
 try { setTema(localStorage.getItem('kasTema') || 'day'); }
 catch (e) { setTema('day'); }
 rail(1);
+
+if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+  const a = $('btnHalamanAdmin');
+  if (a) a.href = '/admin';
+}
 </script>
 </body>
 </html>

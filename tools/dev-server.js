@@ -131,18 +131,29 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (url.pathname === '/logo.png') {
+  if (url.pathname === '/logo.png' || url.pathname.endsWith('/logo.png')) {
     const p = path.join(APP, 'logo.png');
     if (fs.existsSync(p)) {
       return send(res, 200, 'image/png', fs.readFileSync(p));
     }
+    const pRoot = path.join(ROOT, 'LOGO NO BG.png');
+    if (fs.existsSync(pRoot)) {
+      return send(res, 200, 'image/png', fs.readFileSync(pRoot));
+    }
   }
 
-  if (url.pathname === '/' || url.pathname === '/index.html') {
+  const pageParam = url.searchParams.get('page');
+  if (pageParam === 'admin') {
+    return send(res, 200, 'text/html; charset=utf-8', SHIM + page('Admin.html'));
+  }
+  if (pageParam === 'page') {
     return send(res, 200, 'text/html; charset=utf-8', SHIM + page('Page.html'));
   }
   if (url.pathname === '/admin') {
     return send(res, 200, 'text/html; charset=utf-8', SHIM + page('Admin.html'));
+  }
+  if (url.pathname === '/' || url.pathname === '/index.html') {
+    return send(res, 200, 'text/html; charset=utf-8', SHIM + page('Page.html'));
   }
   if (url.pathname === '/sempit') {
     /* Memuat halaman sungguhan di iframe selebar HP, supaya layout sempit

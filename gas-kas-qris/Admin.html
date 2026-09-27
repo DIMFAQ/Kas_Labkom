@@ -1086,7 +1086,7 @@ textarea.dial-input:focus {
 <header class="header-floating-wrap">
   <nav class="modern-header-pill" aria-label="Navigasi Utama Admin">
     <div class="brand-group">
-      <img src="logo.png" onerror="this.src='https://raw.githubusercontent.com/DIMFAQ/Kas_Labkom/main/gas-kas-qris/logo.png'" class="logo-img" alt="Logo LabKom">
+      <img src="/logo.png" onerror="this.src='https://raw.githubusercontent.com/DIMFAQ/Kas_Labkom/main/gas-kas-qris/logo.png'" class="logo-img" alt="Logo LabKom">
       <div class="brand-text">
         <h1>Portal Bendahara</h1>
         <p>Kas LabKom Teknik Komputer</p>
@@ -1101,7 +1101,7 @@ textarea.dial-input:focus {
         </svg>
         <span>Sheets</span>
       </a>
-      <a href="?page=page" class="pill-link-btn" title="Buka Halaman Bayar Anggota">
+      <a id="btnHalamanBayar" href="?page=page" class="pill-link-btn" title="Buka Halaman Bayar Anggota">
         <span>Bayar</span>
       </a>
       <button class="pill-link-btn pill-cta" id="tema" type="button" aria-label="Ganti mode terang dan malam">
@@ -1753,6 +1753,11 @@ async function hapus(kode) {
 /* ---------- Mulai ---------- */
 try { setTema(localStorage.getItem('kasTema') || 'day'); }
 catch (e) { setTema('day'); }
+
+if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+  const b = $('btnHalamanBayar');
+  if (b) b.href = '/';
+}
 </script>
 </body>
 </html>
