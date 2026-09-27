@@ -833,9 +833,14 @@ function apiBatal(kode, alasan, pin) {
 
 function doGet(e) {
   var page = e && e.parameter && e.parameter.page === 'admin' ? 'Admin' : 'Page';
-  return HtmlService.createHtmlOutputFromFile(page)
+  return HtmlService.createTemplateFromFile(page)
+    .evaluate()
     .setTitle(page === 'Admin' ? 'Admin Kas | LabKom Teknik Komputer' : 'Bayar Kas | LabKom Teknik Komputer')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1');
+}
+
+function include(filename) {
+  return HtmlService.createHtmlOutputFromFile(filename).getContent();
 }
 
 /**

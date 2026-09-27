@@ -156,9 +156,13 @@ const HtmlService = {
       setWidth: () => o,
       addMetaTag: () => o,
       showModalDialog: () => o,
+      getContent: () => '',
     };
     return o;
   },
+  createTemplateFromFile: () => ({
+    evaluate: () => HtmlService.createHtmlOutputFromFile(),
+  }),
 };
 
 let driveCounter = 0;
