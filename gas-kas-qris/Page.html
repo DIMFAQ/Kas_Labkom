@@ -1435,9 +1435,10 @@ call('apiAwal').then((d) => {
       return '<option value="' + esc(a.nama) + '"' + (a.sisa <= 0 ? ' disabled' : '') + '>' +
         esc(a.nama) + t + '</option>';
     }).join('');
+  const perBulanInit = (d.ringkasan && Number(d.ringkasan.kasPerBulan) > 0) ? Number(d.ringkasan.kasPerBulan) : 20000;
   $('ringkas').textContent =
     d.ringkasan.jumlahAnggota + ' anggota, ' + d.ringkasan.totalBulan + ' bulan, ' +
-    rp(d.ringkasan.kasPerBulan) + ' per bulan';
+    rp(perBulanInit) + ' per bulan';
 }).catch((e) => {
   $('skel').classList.add('hide');
   $('s1warn').textContent = 'Tidak bisa menghubungi server: ' + (e.message || e);
@@ -1483,6 +1484,7 @@ $('ke1').addEventListener('click', () => layar(1));
 function renderBulan() {
   const bln = A.ringkasan.bulan;
   const sudah = new Set(orang.bulanBayar.map((b) => b.index));
+  const perBulan = (A && A.ringkasan && Number(A.ringkasan.kasPerBulan) > 0) ? Number(A.ringkasan.kasPerBulan) : 20000;
   $('bulan').innerHTML = bln.map((b, i) => {
     const paid = sudah.has(i);
     return '<button type="button" class="slot" data-i="' + i + '"' +
@@ -1492,7 +1494,7 @@ function renderBulan() {
         '<div class="slot-check">' + (paid ? '&#10003;' : '') + '</div>' +
       '</div>' +
       '<span class="slot-t">' + esc(b) + '</span>' +
-      '<span class="slot-s">' + (paid ? 'Lunas' : rp(A.ringkasan.kasPerBulan)) + '</span>' +
+      '<span class="slot-s">' + (paid ? 'Lunas' : rp(perBulan)) + '</span>' +
       '</button>';
   }).join('');
   
@@ -1543,7 +1545,7 @@ if ($('resetBulan')) {
 }
 
 function hitung() {
-  const per = A ? A.ringkasan.kasPerBulan : 0;
+  const per = (A && A.ringkasan && Number(A.ringkasan.kasPerBulan) > 0) ? Number(A.ringkasan.kasPerBulan) : 20000;
   const n = pilih.size;
   $('sumtxt').textContent = n === 0 ? 'Belum ada bulan dipilih' : n + ' bulan dipilih';
   $('sumsub').textContent = n ? n + ' x ' + rp(per) : '-';

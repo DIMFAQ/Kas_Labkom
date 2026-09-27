@@ -206,6 +206,13 @@ function rp_(n) {
   return 'Rp' + Number(n || 0).toLocaleString('id-ID');
 }
 
+function bersihNominal_(val) {
+  if (typeof val === 'number') return isFinite(val) ? val : 0;
+  if (!val) return 0;
+  var s = String(val).replace(/[^\d]/g, '');
+  return Number(s) || 0;
+}
+
 function now_() {
   return Utilities.formatDate(new Date(), 'Asia/Jakarta', 'dd/MM/yyyy HH:mm:ss');
 }
@@ -286,8 +293,19 @@ function layout_() {
   var firstDataRow = headerRow + 1;
   var lastDataRow = totalRow - 1;
 
-  // nominal per bulan: baris di atas header, kolom bulan pertama
-  var kasPerBulan = Number(sh.getRange(headerRow - 1, monthCols[0]).getValue()) || 0;
+  // nominal per bulan: cari di baris pengaturan di atas header
+  var kasPerBulan = 0;
+  if (headerRow > 1) {
+    var rRow = sh.getRange(headerRow - 1, 1, 1, Math.min(lastCol, 16)).getValues()[0];
+    for (var rc = 0; rc < rRow.length; rc++) {
+      var nVal = bersihNominal_(rRow[rc]);
+      if (nVal >= 5000 && nVal <= 100000) {
+        kasPerBulan = nVal;
+        break;
+      }
+    }
+  }
+  if (!kasPerBulan) kasPerBulan = 20000;
 
   // target per anggota. Baris pengaturan tidak punya label per kolom, jadi
   // lebih aman: pakai nilai non-nol pertama di kolom Target, kalau kosong
@@ -296,7 +314,7 @@ function layout_() {
   if (lastDataRow >= firstDataRow) {
     var colVals = sh.getRange(firstDataRow, targetCol, lastDataRow - firstDataRow + 1, 1).getValues();
     for (var t = 0; t < colVals.length; t++) {
-      var v = Number(colVals[t][0]) || 0;
+      var v = bersihNominal_(colVals[t][0]);
       if (v > 0) { target = v; break; }
     }
   }
@@ -364,7 +382,7 @@ function anggota_(onlyBelumBayar) {
     var bulanBayar = [];
     var tot = 0;
     for (var k = 0; k < L.monthCols.length; k++) {
-      var v = Number(row[L.monthCols[k] - 1]) || 0;
+      var v = bersihNominal_(row[L.monthCols[k] - 1]);
       tot += v;
       if (v >= L.kasPerBulan && L.kasPerBulan > 0) {
         bulanBayar.push({ index: k, nama: bln[k] || ('Bulan ' + (k + 1)) });
@@ -372,7 +390,7 @@ function anggota_(onlyBelumBayar) {
     }
     // sisa dihitung sendiri dari sel bulan, bukan dari kolom Sisa, supaya
     // tetap benar walau rumus di sheet belum selesai dihitung.
-    var sisaKolom = Number(row[L.sisaCol - 1]) || 0;
+    var sisaKolom = bersihNominal_(row[L.sisaCol - 1]);
     var sisa = L.targetPerAnggota > 0 ? L.targetPerAnggota - tot : sisaKolom;
     if (sisa < 0) sisa = 0;
     if (onlyBelumBayar && sisa <= 0) continue;
@@ -382,7 +400,7 @@ function anggota_(onlyBelumBayar) {
       nama: name,
       kode: i + 1,
       total: tot,
-      target: Number(row[L.targetCol - 1]) || 0,
+      target: bersihNominal_(row[L.targetCol - 1]) || L.targetPerAnggota,
       sisa: sisa || 0,
       status: String(row[L.statusCol - 1]).trim(),
       bulanBayar: bulanBayar,
