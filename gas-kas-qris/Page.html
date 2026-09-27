@@ -1061,6 +1061,102 @@ button.act:disabled {
 }
 
 .hide { display: none !important; }
+
+/* =========================================================================
+   RESPONSIVE MOBILE: NAVBAR, STEPPER RAIL & KARTU
+   ========================================================================= */
+@media (max-width: 640px) {
+  .header-floating-wrap {
+    top: 8px;
+    margin: 8px auto 12px;
+    padding: 0 10px;
+  }
+
+  .modern-header-pill {
+    padding: 6px 8px 6px 12px;
+    gap: 8px;
+  }
+
+  .brand-group {
+    gap: 8px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .logo-img {
+    height: 26px;
+    max-width: 55px;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-text h1 {
+    font-size: 13px;
+  }
+
+  .brand-text p {
+    display: none !important; /* Sembunyikan subtitle panjang di mobile agar navbar lega */
+  }
+
+  .header-pill-dock {
+    gap: 3px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+
+  .pill-link-btn {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  /* Di layar HP, sembunyikan teks tema, cukup ikonnya */
+  #temaTeks {
+    display: none !important;
+  }
+
+  /* Stepper Progress Rail di HP */
+  .rail {
+    padding: 3px;
+    gap: 2px;
+    margin: 10px 0 14px;
+  }
+
+  .rail li {
+    padding: 6px 4px;
+    font-size: 10.5px;
+    gap: 4px;
+  }
+
+  .rail b {
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
+  }
+
+  .panel {
+    gap: 6px;
+  }
+
+  .slot {
+    padding: 8px 10px;
+    min-height: 56px;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .rail li span {
+    font-size: 9.5px;
+  }
+}
 </style>
 </head>
 <body>

@@ -1079,6 +1079,114 @@ textarea.dial-input:focus {
 }
 
 .hide { display: none !important; }
+
+/* =========================================================================
+   RESPONSIVE MOBILE: NAVBAR, TABS & LAYOUT
+   ========================================================================= */
+@media (max-width: 640px) {
+  .header-floating-wrap {
+    top: 8px;
+    margin: 8px auto 12px;
+    padding: 0 10px;
+  }
+
+  .modern-header-pill {
+    padding: 6px 8px 6px 12px;
+    gap: 8px;
+  }
+
+  .brand-group {
+    gap: 8px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .logo-img {
+    height: 26px;
+    max-width: 55px;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-text h1 {
+    font-size: 13px;
+  }
+
+  .brand-text p {
+    display: none !important; /* Sembunyikan subtitle panjang di mobile agar navbar lega */
+  }
+
+  .header-pill-dock {
+    gap: 3px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+
+  .pill-link-btn {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  /* Di layar HP, sembunyikan teks "Malam/Siang", cukup ikonnya */
+  #temaTeks {
+    display: none !important;
+  }
+
+  .modern-nav-card {
+    padding: 6px;
+    border-radius: 20px;
+    margin: 14px 0 14px;
+    justify-content: flex-start;
+  }
+
+  .modern-pill-dock {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .tab-btn,
+  .nav-tab-pill {
+    height: 34px;
+    padding: 0 13px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .stat {
+    padding: 10px 12px;
+  }
+
+  .stat-value {
+    font-size: 17px;
+  }
+
+  .masuk-wrap {
+    margin: 24px auto;
+  }
+
+  .masuk-card {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  #btnLinkSheets span {
+    display: none !important; /* Di layar sangat sempit (<380px), cukup tampilkan ikon Sheets */
+  }
+}
 </style>
 </head>
 <body>
