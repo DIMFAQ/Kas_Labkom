@@ -886,11 +886,12 @@ function doPost(e) {
     if (action === 'apiDaftar') return json_(apiDaftar(body.pilihan || a[0]));
     if (action === 'apiKonfirmasi') return json_(apiKonfirmasi(body.kode || a[0]));
     if (action === 'apiSimpanBukti') return json_(apiSimpanBukti(body.kode || a[0], body.namaFile || a[1], body.base64 || a[2]));
-    if (action === 'apiAdminMasuk') return json_(apiAdminMasuk(body.pin || a[0]));
-    if (action === 'apiAdminSimpanPengaturan') return json_(apiAdminSimpanPengaturan(body.pin || a[0], body.pengaturan || a[1]));
-    if (action === 'apiVerifikasi') return json_(apiVerifikasi(body.pin || a[0], body.kode || a[1]));
-    if (action === 'apiBatal') return json_(apiBatal(body.pin || a[0], body.kode || a[1], body.alasan || a[2]));
-    if (action === 'apiHapusKode') return json_(apiHapusKode(body.pin || a[0], body.kode || a[1]));
+    if (action === 'apiAdminMasuk') return json_(apiAdminMasuk(a[0] !== undefined ? a[0] : body.pin));
+    if (action === 'apiAdminGetPengaturan') return json_(apiAdminGetPengaturan(a[0] !== undefined ? a[0] : body.pin));
+    if (action === 'apiAdminSimpanPengaturan') return json_(apiAdminSimpanPengaturan(a[0] !== undefined ? a[0] : body.pengaturan, a[1] !== undefined ? a[1] : body.pin));
+    if (action === 'apiVerifikasi') return json_(apiVerifikasi(a[0] !== undefined ? a[0] : body.kode, a[1] !== undefined ? a[1] : body.catatan, a[2] !== undefined ? a[2] : body.pin));
+    if (action === 'apiBatal') return json_(apiBatal(a[0] !== undefined ? a[0] : body.kode, a[1] !== undefined ? a[1] : body.alasan, a[2] !== undefined ? a[2] : body.pin));
+    if (action === 'apiHapusKode') return json_(apiHapusKode(a[0] !== undefined ? a[0] : body.kode, a[1] !== undefined ? a[1] : body.pin));
 
     var token = PropertiesService.getScriptProperties().getProperty('WEBHOOK_TOKEN') || '';
     if (!token || (e && e.parameter && e.parameter.token !== token)) {
