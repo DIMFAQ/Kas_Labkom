@@ -769,6 +769,11 @@ button.act:disabled {
   padding: 16px;
 }
 
+.dial-backdrop[hidden],
+[hidden] {
+  display: none !important;
+}
+
 .dial {
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -1144,7 +1149,7 @@ textarea.dial-input:focus {
 </div>
 
 <!-- ===== MODAL DEVONIS / VERIFIKASI ===== -->
-<div class="dial-backdrop" id="layar" hidden>
+<div class="dial-backdrop hide" id="layar" hidden>
   <div class="dial" role="dialog" aria-modal="true" aria-labelledby="layarJudul">
     <div class="dial-h">
       <h3 id="layarJudul">Verifikasi Pembayaran</h3>
@@ -1546,6 +1551,7 @@ function bukaLayar(kode, apa) {
   }
   $('layarCatatan').value = '';
   $('layar').hidden = false;
+  $('layar').classList.remove('hide');
   $('layarOke').disabled = false;
   $('layarOke').focus();
 }
@@ -1564,6 +1570,7 @@ function fokuskanBalik() {
 
 function tutupLayar() {
   $('layar').hidden = true;
+  $('layar').classList.add('hide');
   mode = ''; target = null;
   fokuskanBalik();
 }
