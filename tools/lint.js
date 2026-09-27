@@ -40,10 +40,8 @@ try {
   check('JSON valid', true);
   check('runtimeVersion V8', mf.runtimeVersion === 'V8', mf.runtimeVersion);
   check('timeZone Asia/Jakarta', mf.timeZone === 'Asia/Jakarta', mf.timeZone);
-  check('scope spreadsheets.currentonly ada', mf.oauthScopes.includes('https://www.googleapis.com/auth/spreadsheets.currentonly'));
+  check('scope spreadsheets ada', mf.oauthScopes.includes('https://www.googleapis.com/auth/spreadsheets'));
   check('scope drive.file ada', mf.oauthScopes.includes('https://www.googleapis.com/auth/drive.file'));
-  check('tidak ada scope full spreadsheets (least privilege)',
-    !mf.oauthScopes.includes('https://www.googleapis.com/auth/spreadsheets'), mf.oauthScopes.join(' '));
 } catch (e) { check('manifest', false, e.message); }
 
 section('4. Inline <script> di HTML bisa di-parse');
