@@ -1,4 +1,4 @@
-const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbyoAtBW2JIXbiMAFt6uboSwriFTytkIg7ynSO983jBea6uozmEWrAH2S8ERBxr1LPMx/exec';
+const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbwTmDYga-6sMUb9ARdCi18h1qR41fEjVbZsaZ1e-cR_9lxL1Y05AXBDH80xr2OnVMVl/exec';
 
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
