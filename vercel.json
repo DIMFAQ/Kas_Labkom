@@ -1,0 +1,8 @@
+{
+  "buildCommand": "node tools/build-vercel.js",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" }
+  ]
+}

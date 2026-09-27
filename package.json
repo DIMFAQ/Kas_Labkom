@@ -9,7 +9,8 @@
     "test": "node tools/lint.js && node tools/verify.js && node tools/e2e.js",
     "fixtures": "node tools/fetch-fixtures.js",
     "vendor": "node tools/vendor-qr.js",
-    "lint": "node tools/lint.js"
+    "lint": "node tools/lint.js",
+    "build": "node tools/build-vercel.js"
   },
   "devDependencies": {
     "jsqr": "^1.4.0",

@@ -1388,8 +1388,24 @@ const $ = (id) => document.getElementById(id);
 const rp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 const esc = (s) => String(s == null ? '' : s)
   .replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const call = (fn, ...a) => new Promise((res, rej) =>
-  google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
+const call = (fn, ...a) => {
+  if (typeof google !== 'undefined' && google.script && google.script.run) {
+    return new Promise((res, rej) =>
+      google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
+  }
+  return fetch('/api/gas', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: fn, args: a })
+  }).then(async (r) => {
+    const text = await r.text();
+    try {
+      return JSON.parse(text);
+    } catch (e) {
+      throw new Error(text || 'Respon server tidak valid');
+    }
+  });
+};
 
 let PIN = '';
 let RING = null, ANGGOTA = [], RIWAYAT = [], MUAT = false;
@@ -1858,7 +1874,7 @@ async function hapus(kode) {
 try { setTema(localStorage.getItem('kasTema') || 'day'); }
 catch (e) { setTema('day'); }
 
-if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || !window.location.hostname.includes('google')) {
   const b = $('btnHalamanBayar');
   if (b) b.href = '/';
 }

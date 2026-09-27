@@ -850,6 +850,10 @@ function apiBatal(kode, alasan, pin) {
  * ================================================================== */
 
 function doGet(e) {
+  var action = e && e.parameter && e.parameter.action;
+  if (action === 'apiAwal') return json_(apiAwal());
+  if (action === 'apiRiwayat') return json_(apiRiwayat());
+
   var page = e && e.parameter && e.parameter.page === 'admin' ? 'Admin' : 'Page';
   return HtmlService.createTemplateFromFile(page)
     .evaluate()
@@ -862,15 +866,40 @@ function include(filename) {
 }
 
 /**
- * Endpoint opsional untuk hooking QRIS Gateway di masa depan.
- * Sengaja tidak dipakai pada alur semiotomatis.
+ * Endpoint POST untuk REST API Vercel / Gateway eksternal.
  */
 function doPost(e) {
-  var token = PropertiesService.getScriptProperties().getProperty('WEBHOOK_TOKEN') || '';
-  if (!token || (e && e.parameter && e.parameter.token !== token)) {
-    return json_({ ok: false, error: 'Unauthorized' });
+  try {
+    var body = {};
+    if (e && e.postData && e.postData.contents) {
+      try {
+        body = JSON.parse(e.postData.contents);
+      } catch (errJson) {
+        body = {};
+      }
+    }
+    var action = body.action || (e && e.parameter && e.parameter.action);
+    var a = Array.isArray(body.args) ? body.args : [];
+
+    if (action === 'apiAwal') return json_(apiAwal());
+    if (action === 'apiRiwayat') return json_(apiRiwayat());
+    if (action === 'apiDaftar') return json_(apiDaftar(body.pilihan || a[0]));
+    if (action === 'apiKonfirmasi') return json_(apiKonfirmasi(body.kode || a[0]));
+    if (action === 'apiSimpanBukti') return json_(apiSimpanBukti(body.kode || a[0], body.namaFile || a[1], body.base64 || a[2]));
+    if (action === 'apiAdminMasuk') return json_(apiAdminMasuk(body.pin || a[0]));
+    if (action === 'apiAdminSimpanPengaturan') return json_(apiAdminSimpanPengaturan(body.pin || a[0], body.pengaturan || a[1]));
+    if (action === 'apiVerifikasi') return json_(apiVerifikasi(body.pin || a[0], body.kode || a[1]));
+    if (action === 'apiBatal') return json_(apiBatal(body.pin || a[0], body.kode || a[1], body.alasan || a[2]));
+    if (action === 'apiHapusKode') return json_(apiHapusKode(body.pin || a[0], body.kode || a[1]));
+
+    var token = PropertiesService.getScriptProperties().getProperty('WEBHOOK_TOKEN') || '';
+    if (!token || (e && e.parameter && e.parameter.token !== token)) {
+      return json_({ ok: false, error: 'Unauthorized' });
+    }
+    return json_({ ok: true, received: true });
+  } catch (err) {
+    return json_({ ok: false, error: String(err && err.message ? err.message : err) });
   }
-  return json_({ ok: true, received: true });
 }
 
 /* ==================================================================
